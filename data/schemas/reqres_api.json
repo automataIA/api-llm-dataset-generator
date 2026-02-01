@@ -1,0 +1,14 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "reqres_in API",
+    "version": "1.0.0",
+    "description": "Auto-generated OpenAPI specification via HATEOAS crawling from https://reqres.in/api"
+  },
+  "servers": [
+    {
+      "url": "https://reqres.in/api"
+    }
+  ],
+  "paths": {}
+}

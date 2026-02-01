@@ -1,0 +1,46 @@
+# ShareGPT Format Template
+#
+# Universal format for LLaMA-Factory and multi-turn conversations
+# Compatible with: Llama, Qwen, Mistral, Hermes, and other models
+# Reference: https://github.com/hiyouga/LLaMA-Factory/blob/main/data/README.md
+
+name: sharegpt
+version: "1.0"
+description: "ShareGPT format - universal multi-turn conversation format for LLaMA-Factory"
+
+format_type: conversational
+
+# ShareGPT uses "conversations" array instead of "messages"
+# Roles: human, gpt, function_call, observation, system
+messages_template:
+  - role: human
+    content_source: query
+    content_static: null
+    tool_calls_source: null
+
+  - role: function_call
+    content_source: null
+    content_static: null
+    tool_calls_source: operation_id  # Will be converted to function call format
+
+# Tools are included at the root level (optional)
+tools_template:
+  name_source: operation_id
+  description_source: null
+  description_static: "API operation"
+  parameters_source: null
+  include_in_output: true
+
+# Fields to exclude
+exclude_fields:
+  - _provenance
+  - complexity
+
+# Additional fields
+include_fields: []
+
+# Output format
+output_format: jsonl
+
+# Validation model
+validation_model: ShareGPTSample

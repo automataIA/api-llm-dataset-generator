@@ -1,0 +1,44 @@
+# FunctionGemma Fine-tuning Format Template
+#
+# This template converts generated datasets to FunctionGemma training format
+# Reference: https://ai.google.dev/gemma/docs/functiongemma/finetuning-with-functiongemma
+
+name: functiongemma
+version: "1.0"
+description: "Google FunctionGemma fine-tuning format with messages and tools"
+
+format_type: conversational
+
+# Define how to construct the messages array
+messages_template:
+  - role: user
+    content_source: query  # Use the 'query' field from generated data
+    content_static: null
+    tool_calls_source: null
+
+  - role: assistant
+    content_source: null
+    content_static: ""  # FunctionGemma expects empty content when using tool_calls
+    tool_calls_source: operation_id  # Build tool_calls from operation_id
+
+# Define how to construct the tools array
+tools_template:
+  name_source: operation_id  # Tool name comes from operation_id
+  description_source: null  # Will be extracted from OpenAPI spec if available
+  description_static: "API operation"  # Fallback description
+  parameters_source: null  # Will be inferred from query arguments
+  include_in_output: true  # Include tools array in each sample
+
+# Fields to exclude from output
+exclude_fields:
+  - _provenance
+  - complexity
+
+# Additional fields to optionally include
+include_fields: []
+
+# Output file format
+output_format: jsonl
+
+# Validation with Pydantic model
+validation_model: FunctionGemmaSample
